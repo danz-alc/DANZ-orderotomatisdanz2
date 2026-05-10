@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>JASTEB BY DANZ HOSTING</title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+    /* Reset */
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: linear-gradient(135deg, #0b0b1c, #1c1664);
+      color: #d6b3ff;
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 30px 15px;
+      min-height: 100vh;
+      user-select:none;
+    }
+
+    header {
+      font-size: 2.8rem;
+      font-weight: 700;
+      margin-bottom: 50px;
+      color: #bb9fff;
+      text-shadow: 0 0 12px #bb9fffaa;
+      letter-spacing: 3px;
+      text-align: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+
+    .section-title {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+      color: #c9b3ff;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      border-left: 5px solid #bb9fff;
+      padding-left: 12px;
+      text-shadow: 0 0 6px #cdb4ffaa;
+    }
+
+    .card {
+      position: relative;
+      background: rgba(95, 42, 255, 0.12);
+      backdrop-filter: blur(28px);
+      border-radius: 22px;
+      padding: 30px 35px 40px 80px;
+      box-shadow:
+        inset 0 0 40px #6226f6cc,
+        0 0 20px #825afa88,
+        0 12px 25px -8px #6226f611;
+      transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      border: 1.3px solid #7443ff55;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .card:hover {
+      box-shadow:
+        inset 0 0 65px #a96affcc,
+        0 0 28px #b785feaa,
+        0 18px 40px -10px #a96aff55;
+      transform: translateY(-6px);
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: -18px;
+      left: -18px;
+      width: 50px;
+      height: 50px;
+      background: #936dff;
+      border-radius: 33% 67% 70% 30% / 30% 30% 70% 70%;
+      opacity: 0.4;
+      filter: blur(17px);
+      transition: opacity 0.4s ease;
+      z-index: 1;
+    }
+    .card:hover::before {
+      opacity: 0.75;
+      filter: blur(22px);
+    }
+
+    .number {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      width: 46px;
+      height: 46px;
+      background: #bb9fff;
+      box-shadow: 0 0 20px #cdb4ffbb;
+      border-radius: 50%;
+      font-weight: 700;
+      font-size: 21px;
+      color: #240066;
+      text-align: center;
+      line-height: 46px;
+      z-index: 15;
+      user-select:none;
+    }
+
+    .title {
+      font-size: 19px;
+      font-weight: 700;
+      margin-bottom: 15px;
+      color: #dec9ff;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      text-shadow: 0 0 10px #af8affcc;
+      z-index: 10;
+      user-select:none;
+    }
+
+    .price {
+      font-size: 38px;
+      font-weight: 900;
+      color: #e5d3ff;
+      margin-bottom: 14px;
+      text-shadow: 0 0 14px #cfaeffcc;
+      user-select:none;
+    }
+
+    .desc {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 15px;
+      font-weight: 500;
+      color: #bfb0ffcc;
+      margin-bottom: 30px;
+      user-select:none;
+    }
+
+    .desc span {
+      font-size: 22px;
+      user-select:none;
+    }
+
+
+    .btn-buy {
+      display: inline-block;
+      padding: 13px 38px;
+      font-weight: 700;
+      font-size: 16px;
+      text-transform: uppercase;
+      background: linear-gradient(135deg, #865fff, #a969ff);
+      border-radius: 30px;
+      box-shadow:
+        0 0 18px #bb9fffcc,
+        0 0 40px #bb9fffbb;
+      border: none;
+      color: #240066;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.4s ease;
+      user-select:none;
+      backdrop-filter: brightness(1.4);
+      outline-offset: 5px;
+    }
+    .btn-buy:hover,
+    .btn-buy:focus {
+      background: linear-gradient(135deg, #c79aff, #d4a7ff);
+      color: #270066;
+      box-shadow:
+        0 0 30px #d2b8ffcc,
+        0 0 60px #d2b8ffcc;
+      outline-offset: 8px;
+      transform: scale(1.09);
+    }
+
+    /* Responsive */
+    @media (max-width: 520px) {
+      header {
+        font-size: 2.2rem;
+      }
+      .container {
+        max-width: 360px;
+      }
+      .price {
+        font-size: 30px;
+      }
+      .btn-buy {
+        padding: 12px 32px;
+        font-size: 14.5px;
+      }
+    }
+
+    /* Loading Screen Styles */
+    #loading-screen {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, #0b0b1c, #1c1664);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+    }
+
+    .loader {
+      display: flex;
+      gap: 16px;
+    }
+
+    .loader span {
+      display: block;
+      width: 16px;
+      height: 16px;
+      background: #bb9fff;
+      border-radius: 50%;
+      box-shadow: 0 0 16px #bb9fff;
+      animation: pulse 1.4s infinite ease-in-out;
+      filter: drop-shadow(0 0 10px #bb9fff);
+    }
+
+    .loader span:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+    .loader span:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+
+    @keyframes pulse {
+      0%, 80%, 100% {
+        transform: scale(0.7);
+        opacity: 0.4;
+      }
+      40% {
+        transform: scale(1.3);
+        opacity: 1;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- Loading Screen -->
+  <div id="loading-screen">
+    <div class="loader">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+
+  <header>JASTEB BY DANZ HOSTING</header>
+
+  <div class="container">
+    <!-- Jasteb Section -->
+    <section>
+      <h2 class="section-title">JASTEB</h2>
+
+      <article class="card">
+        <div class="number">1</div>
+        <div class="title">1K</div>
+        <div class="price">25 JASTEB</div>
+        <div class="desc"><span>✨</span> Paket starter murah meriah</div>
+        <a href="https://wa.me/6285188661671?text=min+mau+order" target="_blank" class="btn-buy" rel="noopener">Beli Sekarang</a>
+      </article>
+
+      <article class="card">
+        <div class="number">2</div>
+        <div class="title">2K</div>
+        <div class="price">35 JASTEB</div>
+        <div class="desc"><span>⚡</span> Lebih banyak keuntungan</div>
+        <a href="https://wa.me/6285188661671?text=min+mau+order" target="_blank" class="btn-buy" rel="noopener">Beli Sekarang</a>
+      </article>
+
+      <article class="card">
+        <div class="number">3</div>
+        <div class="title">3K</div>
+        <div class="price">45 JASTEB</div>
+        <div class="desc"><span>🔥</span> Harga pas untuk pengguna aktif</div>
+        <a href="https://wa.me/6285188661671?text=min+mau+order" target="_blank" class="btn-buy" rel="noopener">Beli Sekarang</a>
+      </article>
+
+      <article class="card">
+        <div class="number">4</div>
+        <div class="title">4K</div>
+        <div class="price">55 JASTEB</div>
+        <div class="desc"><span>💎</span> Paket premium untuk kebutuhan berat</div>
+        <a href="https://wa.me/6285188661671?text=min+mau+order" target="_blank" class="btn-buy" rel="noopener">Beli Sekarang</a>
+      </article>
+
+      <article class="card">
+        <div class="number">5</div>
+        <div class="title">5K</div>
+        <div class="price">65 JASTEB</div>
+        <div class="desc"><span>🚀</span> Cocok untuk reseller</div>
+        <a href="https://wa.me/6285188661671?text=min+mau+order" target="_blank" class="btn-buy" rel="noopener">Beli Sekarang</a>
+      </article>
+
+      <article class="card">
+        <div class="number">6</div>
+        <div class="title">10K</div>
+        <div class="price">120 JASTEB</div>
+        <div class="desc"><span>🌟</span> Paket maksimal, hemat biaya</div>
+        <a href="https://wa.me/6285188661671?text=min+mau+order" target="_blank" class="btn-buy" rel="noopener">Beli Sekarang</a>
+      </article>
+    </section>
+
+    <!-- Panel Jasteb Section -->
+    <section style="margin-top: 40px;">
+      <h2 class="section-title">PANEL JASTEB</h2>
+
+      <article class="card">
+        <div class="number">1</div>
+        <div class="title">5K</div>
+        <div class="price">7H</div>
+        <div class="desc"><span>⏳</span> Akses panel selama 7 hari</div>
+        <a href="https://wa.me/6285188661671?text=min+mau+order" target="_blank" class="btn-buy" rel="noopener">Beli Sekarang</a>
+      </article>
+
+      <article class="card">
+        <div class="number">2</div>
+        <div class="title">7K</div>
+        <div class="price">14H</div>
+        <div class="desc"><span>⏳</span> Akses panel selama 14 hari</div>
+        <a href="https://wa.me/6285188661671?text=min+mau+order" target="_blank" class="btn-buy" rel="noopener">Beli Sekarang</a>
+      </article>
+
+      <article class="card">
+        <div class="number">3</div>
+        <div class="title">15K</div>
+        <div class="price">PERMANEN</div>
+        <div class="desc"><span>♾️</span> Akses panel permanen seumur hidup</div>
+        <a href="https://wa.me/6285188661671?text=min+mau+order" target="_blank" class="btn-buy" rel="noopener">Beli Sekarang</a>
+      </article>
+    </section>
+  </div>
+
+  <script>
+    window.addEventListener('load', () => {
+      const loader = document.getElementById('loading-screen');
+      if (loader) {
+        loader.style.opacity = '0';
+        setTimeout(() => {
+          loader.style.display = 'none';
+        }, 500);
+      }
+    });
+  </script>
+
+</body>
+</html>
